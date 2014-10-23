@@ -1,6 +1,6 @@
-In order to ease the management of the publication data, Labman can automatically import papers from a shared Zotero group. [Zotero](http://zotero.org/) is a "_free, easy-to-use tool to help you collect, organize, cite, and share your research sources_".
+In order to ease the management of the publications' data, Labman can automatically import papers from a shared Zotero group. [Zotero](http://zotero.org/) is a "_free, easy-to-use tool to help you collect, organize, cite, and share your research sources_".
 
-To be able to manage the research group's publications with Zotero a shared group must be created (home>groups>create new group) and shared with the research group members. The group must be public, but it can have closed membership.
+To be able to manage the research group's publications with Zotero a shared group must be created (home>groups>create new group) and shared with the research group members. The group must be public, but it can have a closed membership.
 
 # Uploading papers to the Zotero group
 
