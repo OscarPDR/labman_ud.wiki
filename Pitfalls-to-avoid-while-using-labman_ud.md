@@ -1,7 +1,9 @@
-There are some common errors that every **labman_ud** user is going to make at the start. In this page we describe them and their solutions.
+There are some common errors that *labman_ud* may make during its usage. In this page we describe some of them and their solutions.
 
-## Multiple names for the same person
-When adding new papers with the browser plugin to Zotero it is easy to end with more than one version of the same name (e.g. John Smith, J. Smith). Use the _nickname_ field in the _person_ model to list them. This can be done using the admin panel (_/admin/_). The management (_/management/_) panel also provides a tool to detect similar names.
+## Person name disambiguation
 
-## Repeated tags
-Something similar can happen with the tags. Tags are not validated when they are added to the projects or the papers, so it is to have several versions of the same tag (e.g Intelligent Environment, Intelligent Environments, Smart Environments). Modify the _tag_ model using the admin panel (_/admin/_) to point out which tags are the same.
+When using zotero to automatically extract the information about publications, it is easy to end with more than one version of the same name (e.g. John Smith, J. Smith). To help disambiguate these terms, users can take advantage of the *nickname* field in the *Person* model. This can be achieved using the administration panel (*/admin*). The management (*/management*) panel also provides a tool to detect similar names above a given threshold in an interactive way.
+
+## Topics management
+
+To address the topics covered by different entities in *labman_ud* (*projects*, *publications*, *news*, etc.) **tags** are used. As they are not validated when they are assigned, nor checked in any way (is up to each research unit to define the rules of entity-tagging), is usual to have several versions of the same tag (e.g *Intelligent Environment* <-> *Intelligent Environments* <-> *Smart Environments*). *Tags* can be edited through the administration panel (*/admin*), as well as in the correspondent section in the management panel (*/management*). Tags can be renamed, removed and assigned a parent topic in order to create a hierarchy.
