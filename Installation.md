@@ -21,21 +21,43 @@ These libraries and their versions are detailed in the different files within th
 
 The command to automatically install the dependencies is:
 
-  `(virtualenv) ~/labman_ud > pip install -r requirements/[base|local|prod].txt`
+`(virtualenv) ~/labman_ud > pip install -r requirements/[base|local|prod].txt`
 
-Once done, move to `/labman_ud`'s folder, at the same level as the **manage.py** file. We will need to create the database schema to store all the information of our research unit. Configure your settings files accordingly, and execute `python manage.py syncdb --settings=labman_ud.settings.local`. You will be asked to create an admin account, so let's do it to access the administration panel.
+## Settings files
 
-Finally, run the server using `python manage.py runserver --settings=labman_ud.settings.local`, and **labman_ud** will be served at [localhost:8000](http://localhost:8000). You can access the administration panel on [localhost:8000/admin](http://localhost:8000/admin) and start filling some information into the models to try the whole system.
+django provides deployment-wide variables through settings files, which can be located at **/labman_ud/labman_ud/settings/**. All the files there have a *.py.dist* extension. Copy all of them and change their extension to just *.py*. This way we ensure no one modifies the settings templates files, avoiding to upload sensible information to the public repository (such as passwords, absolute paths, etc).
 
-## Deploying to production
+Similar to the requirements, each file is intented for a certain installation type:
+- **base.py**: Contains all the general settings, project-wide.
+- **local.py**: Extends *base.py* with local settings.
+- **prod.py**: Extends *base.py* with production settings.
 
-Either if you feel confident enough, or you are happy with the local deploy, you are wondering how **labman_ud** can be deployed to a real server.
+To use a concrete set of settings, use the following command from the same level as the **/labman_ud/manage.py** file:
 
-There are tons of excellent websites describing how to deploy a django project on a real world production environment (even in the [official website](https://docs.djangoproject.com/en/dev/howto/deployment/wsgi/)). Particularly, we follow [Michał Karzyński's approach](http://michal.karzynski.pl/blog/2013/06/09/django-nginx-gunicorn-virtualenv-supervisor/) using this technological stack:
-* **django**
-* **gunicorn:** a python WSGI HTTP server for UNIX systems, which will serve the django application in production.
-* **nginx:** a free, open-source, high-performance HTTP server and reverse proxy, to serve the static files.
-* **pip:** a python package manager (to be used with virtualenv)
-* **supervisord:** a client/server system to monitor and control processes on UNIX-like operating systems, allowing us to deploy new versions with a couple of commands.
-* **virtualenv/virtualenvwrapper:** to create isolated python environments
-* **PostgreSQL:** a powerful open-source database system.
+`(virtual_env) ~/labman_ud/labman_ud/ > python manage.py command --settings=labman_ud.settings.[base|local|prod]`
+
+**Important step:** On the newly created *settings/base.py* file, edit the **SECRET_KEY** variable to be a unique string key. This key is internally used by django.
+
+## Initialise database schema
+
+To start managing data, we need a database to store all the information within our research unit. For local deployment purposes, we will use the database configuration detailed in the *settings/local.py* file. To initialise the database, run:
+
+`(virtual_env) ~/labman_ud/labman_ud/ > python manage.py migrate --settings=labman_ud.settings.local`
+
+Now, at **manage.py** level, you will find a *test.sqlite3* portable database file, using the [SQLite3](http://www.sqlite.org/) engine.
+
+As of django 1.7+, [migrations](https://docs.djangoproject.com/en/1.7/topics/migrations/) are supported. This means that from now on, django will manage database model updates in a native way, without the need to use third party software as before (such as *[South](http://south.aeracode.org/)*, whose creator is behind the migrations inclusion).
+
+## Run labman_ud locally
+
+Finally, to test everything worked as expected, we will used django's built-in development server to check the installation. Please run the following command:
+
+`(virtual_env) ~/labman_ud/labman_ud/ > python manage.py runserver --settings=labman_ud.settings.local`
+
+You should see the following message:
+
+    ...
+    Starting development server at http://127.0.0.1:8000/
+    Quit the server with CONTROL-C.
+
+Now, open your favourite web browser, type the `http://localhost:8000` address and you should see the welcome page with further instructions.
