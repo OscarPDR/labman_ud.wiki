@@ -1,10 +1,29 @@
-You can either test **labman_ud** on your local machine (to see if it works for you get a taste of the features it provides), or deploy it on a server to allow other people consult which amazing projects and researchs your unit is working on.
+You can either test *labman_ud* on your local machine (to see if it works for you or to get a taste of the features it provides), or deploy it on a server to allow other people consult data about the outcomes of your research unit's work.
 
-To give **labman_ud** a try you should start by installing it on your local machine. For it, the easiest way is to create a virtual environment with the python libraries used by **labman_ud**. 
+To give *labman_ud* a try, the recommended approach is to first install it on your local machine. *labman_ud* is developed in [django](https://www.djangoproject.com/), a python web framework with a huge community behind it. Should you have any prior experience with django, trying *labman_ud* should not be an issue.
 
-First, start by cloning the repository, or download it in _.zip_ version and extract it to your desired location. When you have a local copy of the repository, create a virtual environment with [virtualenv](http://virtualenv.readthedocs.org), or with the extended tools of [virtualenvwrapper](http://virtualenvwrapper.readthedocs.org/). This way, we can isolate the required libraries without conflicting with the local versions of our machines. With the virtualenv active, install the dependencies by simply typing `pip install -r /path/to/requirements.txt` on a terminal.
+## Download labman_ud
 
-Once done, move to `/labman_ud`'s folder, at the same level as `/charts`, `/entities`, `/static`, etc. folders and **manage.py**. We will need to create the database schema to store all the information of our research unit. Configure your settings files accordingly, and execute `python manage.py syncdb --settings=labman_ud.settings.local`. You will be asked to create an admin account, so let's do it to access the administration panel.
+First, start by cloning the official repository, or download it in *.zip* version and extract it to your desired location.
+
+## Isolate the environment
+
+Once downloaded, create a virtual environment with [virtualenv](http://virtualenv.readthedocs.org), or with the extended tools of [virtualenvwrapper](http://virtualenvwrapper.readthedocs.org/). This way, we can isolate the environment for *labman_ud* without conflicting with the local libraries of our machines. When working on a virtual environment, its name is displayed between brackets at the beggining of the command line prompt.
+
+## Dependencies installation
+
+Move to the project's folder with the virtual environment active, in order to install the required libraries in their desired versions in this isolated system.
+
+These libraries and their versions are detailed in the different files within the _requirements/_ folder at the root level:
+- **base.txt**: The required libraries for an out-of-the-box deployment.
+- **local.txt**: Libraries extending the default ones for local debugging purposes.
+- **prod.txt**: Libraries extending the default ones for production environments.
+
+The command to automatically install the dependencies is:
+
+  `(virtualenv) ~/labman_ud > pip install -r requirements/[base|local|prod].txt`
+
+Once done, move to `/labman_ud`'s folder, at the same level as the **manage.py** file. We will need to create the database schema to store all the information of our research unit. Configure your settings files accordingly, and execute `python manage.py syncdb --settings=labman_ud.settings.local`. You will be asked to create an admin account, so let's do it to access the administration panel.
 
 Finally, run the server using `python manage.py runserver --settings=labman_ud.settings.local`, and **labman_ud** will be served at [localhost:8000](http://localhost:8000). You can access the administration panel on [localhost:8000/admin](http://localhost:8000/admin) and start filling some information into the models to try the whole system.
 
