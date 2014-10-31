@@ -50,4 +50,6 @@ If the journal is related to some project add it to the tags (e.g. thofu). This 
 
 ![](https://github.com/OscarPDR/labman_ud/blob/master/docs/zotero_5.png)
 
+## 5.- Extract publications from *labman_ud*
 
+Finally, access the management panel (*/management*) on *labman_ud*, where the publication related tasks can be found. Once there, you can **synchronize** or **reset** the publications database, or **parse** an individual publication.
