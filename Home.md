@@ -13,3 +13,4 @@ Actually, the wiki covers the following topics:
 - [Project CRUD](https://github.com/OscarPDR/labman_ud/wiki/Project-CRUD)
 - [Managing publications' data with Zotero](https://github.com/OscarPDR/labman_ud/wiki/Managing-publications'-data-with-Zotero)
 - [Pitfalls to avoid while using labman_ud](https://github.com/OscarPDR/labman_ud/wiki/Pitfalls-to-avoid-while-using-labman_ud)
+- [Migration to a new data model](https://github.com/OscarPDR/labman_ud/wiki/Migration-to-a-new-data-model)
