@@ -17,7 +17,7 @@ Move to the project's folder with the virtual environment active, in order to in
 These libraries and their versions are detailed in the different files within the _requirements/_ folder at the root level:
 - **base.txt**: The required libraries for an out-of-the-box deployment.
 - **local.txt**: Libraries extending the default ones for local debugging purposes.
-- **prod.txt**: Libraries extending the default ones for production environments.
+- **production.txt**: Libraries extending the default ones for production environments.
 
 The command to automatically install the dependencies is:
 
